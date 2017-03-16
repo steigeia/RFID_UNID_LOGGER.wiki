@@ -5,6 +5,8 @@ Arduino Uno:
 
 Arduino Uno Pin Layout:
 
+![](https://github.com/steigeia/RFID_UNID_LOGGER/blob/master/wiki%20files/uno.png)
+
 Information on what the pin labels mean can be found [here](http://www.gammon.com.au/uno).
 
 # RC522 MIFARE Module & RFID Cards
@@ -23,7 +25,7 @@ There are 2 downsides to using this chip. The library from the Addicore website 
 
 ![](https://github.com/steigeia/RFID_UNID_LOGGER/blob/master/wiki%20files/data%20log%20shield.png)
 
-The specific data logging shield came from [Anycubic](https://www.amazon.com/gp/product/B014PFXKNO/ref=oh_aui_detailpage_o00_s01?ie=UTF8&psc=1) which consists of a Real Time Clock and SD card slot. It was hard documentation that match the shield but it matches this [documentation for an Adafruit Data Logger Shield](https://learn.adafruit.com/adafruit-data-logger-shield/overview) which goes over how to use both the Real Time Clock and SD Card slot. The largest down side of this shield is that it seems to be a poorly made version of the Adafruit Data Logger Shield. This is apparent when sometimes the SD card slot just doesn't work quite right for no reason. 
+The specific data logging shield came from [Anycubic](https://www.amazon.com/gp/product/B014PFXKNO/ref=oh_aui_detailpage_o00_s01?ie=UTF8&psc=1) which consists of a Real Time Clock and SD card slot. It was hard documentation that match the shield but it matches this [documentation for an Adafruit Data Logger Shield](https://learn.adafruit.com/adafruit-data-logger-shield/overview) which goes over how to use both the Real Time Clock and SD Card slot. The Realtime Clock uses I2C to communicate and the SD Card slot uses SPI with digital pin 10 being the slave select. The largest down side of this shield is that it seems to be a poorly made version of the Adafruit Data Logger Shield. This is apparent when sometimes the SD card slot just doesn't work quite right for no reason. 
 
 
 
