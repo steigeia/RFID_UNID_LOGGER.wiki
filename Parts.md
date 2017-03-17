@@ -1,8 +1,6 @@
 # Arduino UNO
 One of the most important parts of this project is the micro controller. I used an Arduino UNO so the code and RFID chip should be comparable with all Arduino boards but the Data Logging shield will only work on boards with similar I2C and SPI pin layouts.
 
-Arduino Uno:
-
 Arduino Uno Pin Layout:
 
 ![](https://github.com/steigeia/RFID_UNID_LOGGER/blob/master/wiki%20files/uno.png)
