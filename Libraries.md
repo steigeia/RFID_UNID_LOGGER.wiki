@@ -8,4 +8,27 @@ The RTClib-master library can be found in the documentation for Adafruit data lo
 
 # AddicoreRFID
 
-The addicoreRfid library can be found with the documentation for the RC522 Module [here](http://www.addicore.com/RFID-AddiKit-p/126.htm) or in my code repository [here](https://github.com/steigeia/RFID_UNID_LOGGER/tree/master/libraries/AddicoreRFID). 
+The addicoreRfid library can be found with the documentation for the RC522 Module [here](http://www.addicore.com/RFID-AddiKit-p/126.htm) or in my code repository [here](https://github.com/steigeia/RFID_UNID_LOGGER/tree/master/libraries/AddicoreRFID). This library lets the Arduino UNO communicate with RC522 Module through SPI communications. It can be a bit hard to understand how to do certain things using the library but the example in the library shows how to rea the UNIDs of RFID cards which is what is needed for this project. This example is the Addicore_RFID_Example and can be found [here](https://github.com/steigeia/RFID_UNID_LOGGER/blob/master/libraries/AddicoreRFID/examples/Addicore_RFID_Example/Addicore_RFID_Example.ino). There is one issue with the example code which can be seen below.
+
+    pinMode(chipSelectPin,OUTPUT);              // Set digital pin 10 as OUTPUT to connect it to the RFID /ENABLE pin 
+    digitalWrite(chipSelectPin, LOW);           // Activate the RFID reader
+    pinMode(NRSTPD,OUTPUT);                     // Set digital pin 5, Not Reset and Power-down
+    digitalWrite(NRSTPD, HIGH);
+
+The above code implies that in order to change which pins are used for SS and Reset can be changed just by setting their pin mode and value. The init function is what is supposed to do this and the library has a setup function for setting the SS and Reset pins. The correct way to use the library would be to use the setup function followed up by the init function which can be seen below.
+
+    //set the value for the Slave Select and the Reset pin then initialize
+    myRFID.Advanced_Setup_AddicoreRFID(chipSelectRFID, resetRFID);
+    myRFID.AddicoreRFID_Init();
+
+The other 2 functions that we use are for selecting and reading the UNID of a RFID card. These function can be seen below.
+
+    stat = myRFID.AddicoreRFID_Request(PICC_REQIDL , str);//search area for cards
+    stat = myRFID.AddicoreRFID_Anticoll(str);//read selected card with anticollision detection
+
+The 'PICC_REQUIDL' searchs the antenna area and selects a card. In 'AddicoreRFID_Request(PICC_REQIDL , str)', str is a char* that contains information about the type of RFID chip is in the card but this is not used in this project. In 'AddicoreRFID_Anticoll(str)', str is a char* that contains the 4 byte UNID and a 1 byte checksum which should be the exclusive or of all 4 of the UNID bytes. both functions return a status btye which can be one of the following values.
+
+    // AddicoreRFID PICC Responses
+    #define MI_ACK                  0xA   // The 4-bit acknowledgement returned from a MIFARE Classic PICC
+    #define MI_ATQA                 0x04 //The 16-bit ATQA (Answer To Request acc. to ISO/IEC 14443-4) response from PICC
+    #define MI_SAK                  0x08  // The 8-bit SAK (Select Acknowledge, Type A) response from PICC
