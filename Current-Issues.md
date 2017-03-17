@@ -1,3 +1,3 @@
-The only apparent current issue occurs when the SD card is entered into the shield and a card is tapped followed by the SD card being removed and a card being tapped again. When this happen the system should return an error but it does not detect that the SD card is not there.
+The only current issue occurs when the SD card is entered into the shield and a card is tapped followed by the SD card being removed and a card being tapped again. When this happen the system should return an error but it does not detect that the SD card is not there.
 
-Non repurduceable error SD card
+There is also a non-reproducible issue that has occurred where the data logging shield will not detect the SD card but it stopped happening with no changes being made to the circuit or code. It is currently believed to be due to the poor quality of the data logging shield being used.
