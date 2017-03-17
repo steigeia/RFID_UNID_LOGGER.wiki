@@ -21,7 +21,7 @@ The above code implies that in order to change which pins are used for SS and Re
     myRFID.Advanced_Setup_AddicoreRFID(chipSelectRFID, resetRFID);
     myRFID.AddicoreRFID_Init();
 
-The other 2 functions that we use are for selecting and reading the UNID of a RFID card. These function can be seen below.
+Another 2 functions that is used are for selecting and reading the UNID of a RFID card. These function can be seen below.
 
     stat = myRFID.AddicoreRFID_Request(PICC_REQIDL , str);//search area for cards
     stat = myRFID.AddicoreRFID_Anticoll(str);//read selected card with anticollision detection
@@ -32,3 +32,5 @@ The 'PICC_REQUIDL' searchs the antenna area and selects a card. In 'AddicoreRFID
     #define MI_ACK                  0xA   // The 4-bit acknowledgement returned from a MIFARE Classic PICC
     #define MI_ATQA                 0x04 //The 16-bit ATQA (Answer To Request acc. to ISO/IEC 14443-4) response from PICC
     #define MI_SAK                  0x08  // The 8-bit SAK (Select Acknowledge, Type A) response from PICC
+
+The final function that is used is 'AddicoreRFID_Halt()' which puts the selected card into hibernation to avoid filling up chip's buffer.
