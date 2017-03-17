@@ -26,11 +26,11 @@ Another 2 functions that is used are for selecting and reading the UNID of a RFI
     stat = myRFID.AddicoreRFID_Request(PICC_REQIDL , str);//search area for cards
     stat = myRFID.AddicoreRFID_Anticoll(str);//read selected card with anticollision detection
 
-The 'PICC_REQUIDL' searchs the antenna area and selects a card. In 'AddicoreRFID_Request(PICC_REQIDL , str)', str is a unsigned char* that contains information about the type of RFID chip is in the card but this is not used in this project. In 'AddicoreRFID_Anticoll(str)', str is an unsigned char* that contains the 4 byte UNID and a 1 byte checksum which should be the exclusive or of all 4 of the UNID bytes. both functions return a status btye which can be one of the following values.
+The `PICC_REQUIDL` searchs the antenna area and selects a card. In `AddicoreRFID_Request(PICC_REQIDL , str)`, str is a unsigned char* that contains information about the type of RFID chip is in the card but this is not used in this project. In `AddicoreRFID_Anticoll(str)`, str is an unsigned char* that contains the 4 byte UNID and a 1 byte checksum which should be the exclusive or of all 4 of the UNID bytes. both functions return a status btye which can be one of the following values.
 
     //AddicoreRFID error codes
     #define MI_OK                   0
     #define MI_NO_TAG_ERR           1
     #define MI_ERR                  2
 
-The final function that is used is 'AddicoreRFID_Halt()' which puts the selected card into hibernation to avoid filling up chip's buffer.
+The final function that is used is `AddicoreRFID_Halt()` which puts the selected card into hibernation to avoid filling up chip's buffer.
