@@ -26,7 +26,7 @@ Another 2 functions that is used are for selecting and reading the UNID of a RFI
     stat = myRFID.AddicoreRFID_Request(PICC_REQIDL , str);//search area for cards
     stat = myRFID.AddicoreRFID_Anticoll(str);//read selected card with anticollision detection
 
-The 'PICC_REQUIDL' searchs the antenna area and selects a card. In 'AddicoreRFID_Request(PICC_REQIDL , str)', str is a char* that contains information about the type of RFID chip is in the card but this is not used in this project. In 'AddicoreRFID_Anticoll(str)', str is a char* that contains the 4 byte UNID and a 1 byte checksum which should be the exclusive or of all 4 of the UNID bytes. both functions return a status btye which can be one of the following values.
+The 'PICC_REQUIDL' searchs the antenna area and selects a card. In 'AddicoreRFID_Request(PICC_REQIDL , str)', str is a unsigned char* that contains information about the type of RFID chip is in the card but this is not used in this project. In 'AddicoreRFID_Anticoll(str)', str is an unsigned char* that contains the 4 byte UNID and a 1 byte checksum which should be the exclusive or of all 4 of the UNID bytes. both functions return a status btye which can be one of the following values.
 
     // AddicoreRFID PICC Responses
     #define MI_ACK                  0xA   // The 4-bit acknowledgement returned from a MIFARE Classic PICC
