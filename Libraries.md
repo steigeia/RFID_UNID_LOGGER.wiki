@@ -4,4 +4,8 @@ My project uses 3 of the Standard Libraries from Arduino which can be found [her
 
 # RTClib-master
 
+The RTClib-master library can be found in the documentation for Adafruit data logger shield [here](https://learn.adafruit.com/adafruit-data-logger-shield/using-the-real-time-clock) or in my code repository [here](https://github.com/steigeia/RFID_UNID_LOGGER/tree/master/libraries/RTClib-master). This library communicates with a Real Time Clock through the I2C communications protocol by using the Wire library. In order to use the Real Time Clock, you need to set it to the correct time this can be done using the ds1307 example which can be found [here](https://github.com/steigeia/RFID_UNID_LOGGER/blob/master/libraries/RTClib-master/examples/ds1307/ds1307.ino). I also found this code to be a good over view of how to retrieve the current time from the Real Time Clock.
+
 # AddicoreRFID
+
+The addicoreRfid library can be found with the documentation for the RC522 Module [here](http://www.addicore.com/RFID-AddiKit-p/126.htm) or in my code repository [here](https://github.com/steigeia/RFID_UNID_LOGGER/tree/master/libraries/AddicoreRFID). 
