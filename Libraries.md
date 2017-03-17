@@ -28,9 +28,9 @@ Another 2 functions that is used are for selecting and reading the UNID of a RFI
 
 The 'PICC_REQUIDL' searchs the antenna area and selects a card. In 'AddicoreRFID_Request(PICC_REQIDL , str)', str is a unsigned char* that contains information about the type of RFID chip is in the card but this is not used in this project. In 'AddicoreRFID_Anticoll(str)', str is an unsigned char* that contains the 4 byte UNID and a 1 byte checksum which should be the exclusive or of all 4 of the UNID bytes. both functions return a status btye which can be one of the following values.
 
-    // AddicoreRFID PICC Responses
-    #define MI_ACK                  0xA   // The 4-bit acknowledgement returned from a MIFARE Classic PICC
-    #define MI_ATQA                 0x04 //The 16-bit ATQA (Answer To Request acc. to ISO/IEC 14443-4) response from PICC
-    #define MI_SAK                  0x08  // The 8-bit SAK (Select Acknowledge, Type A) response from PICC
+    //AddicoreRFID error codes
+    #define MI_OK                   0
+    #define MI_NO_TAG_ERR           1
+    #define MI_ERR                  2
 
 The final function that is used is 'AddicoreRFID_Halt()' which puts the selected card into hibernation to avoid filling up chip's buffer.
