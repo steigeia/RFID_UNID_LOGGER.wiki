@@ -5,5 +5,5 @@ MIFARE 4K, MIFARE Ultralight, MIFARE DESFire EV1 and MIFARE Plus. This is suppos
 
 Video of wiring and system working:
 
-[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/hMHIQi2884s/0.jpg)](https://www.youtube.com/watch?v=hMHIQi2884s)
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/DvPHGI8Tos/0.jpg)](https://www.youtube.com/watch?v=_DvPHGI8Tos)
 
